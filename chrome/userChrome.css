@@ -1,0 +1,409 @@
+/*
+ * zenrc: a calm, sidebar-first look for Zen Browser.
+ * Unofficial. Not affiliated with Zen Browser or The Browser Company.
+ *
+ * Easy things to change: --side (sidebar colour) and --sheet-radius.
+ * Optional, in about:config (create as boolean, set to true):
+ *   zenrc.hide-mute-icon     no mute icon on muted tabs
+ *   zenrc.wallpaper-colors   wallpaper colours at the top and bottom, see extras/wallpaper-colors
+ */
+
+/* Command bar: centred, compact, large input, roomy rounded rows */
+:root {
+  --zen-urlbar-floating-min-width: min(90%, 47rem) !important;
+  --zen-urlbar-results-max-height: 400px !important;
+  --zen-urlbar-floating-shadow: 0 18px 60px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+}
+#urlbar[open][zen-floating-urlbar="true"] {
+  --urlbar-container-height: 58px !important;
+  font-size: 1.35em !important;
+}
+#urlbar[open][zen-floating-urlbar="true"],
+#urlbar[open][zen-floating-urlbar="true"] .urlbar-background {
+  border-radius: 14px !important;
+}
+#urlbar[open][zen-floating-urlbar="true"] .urlbarView-row {
+  --urlbarview-row-padding-inline: 10px;
+  border-radius: 9px !important;
+}
+#urlbar[open][zen-floating-urlbar="true"] .urlbarView-row[selected] {
+  background-color: var(--zen-primary-color) !important;
+}
+
+/* Sidebar: roomier rows, lighter text */
+#navigator-toolbox[zen-sidebar-expanded="true"] {
+  --tab-min-height: 38px !important;
+  --tab-border-radius: 8px !important;
+}
+.tabbrowser-tab:not([zen-essential]) .tab-label {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+.tab-group-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+/* End long titles with an ellipsis instead of a fade */
+.tab-label-container { mask-image: none !important; }
+.tab-label-container .tab-label {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100%;
+}
+
+/* Top bar: plain centred address, no box until used */
+:root:not([zen-single-toolbar="true"]) #urlbar:not([breakout-extend]) {
+  .urlbar-background { background: transparent !important; }
+  &:hover .urlbar-background { background: var(--zen-toolbar-element-bg) !important; }
+  .urlbar-input {
+    text-align: center !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    opacity: 0.8;
+  }
+}
+
+/* The page and its address bar: one sheet lying on the sidebar, rounded on that side */
+:root {
+  --sheet: #ffffff;
+  --sheet-line: rgba(0, 0, 0, 0.1);
+  --sheet-radius: 14px;
+}
+#tabbrowser-tabpanels:not([zen-split-view="true"]) .browserSidebarContainer { background: var(--sheet) !important; }
+:root:not([zen-single-toolbar="true"]):not([zen-compact-mode="true"]):not([inDOMFullscreen]) {
+  #zen-appcontent-navbar-wrapper {
+    margin: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    background: var(--sheet) !important;
+    border-bottom: 1px solid var(--sheet-line) !important;
+    border-left: 1px solid var(--sheet-line) !important;
+    border-radius: var(--sheet-radius) 0 0 0 !important;
+  }
+  #nav-bar { --zen-toolbar-height: 39px !important; }
+  #urlbar-container, #urlbar:not([breakout-extend]) {
+    --urlbar-container-height: 28px !important;
+    --urlbar-height: 28px !important;
+    --urlbar-min-height: 28px !important;
+  }
+  #zen-tabbox-wrapper { margin: 0 !important; }
+  #tabbrowser-tabpanels:not([zen-split-view="true"]) .browserSidebarContainer {
+    margin: 0 !important;
+    border-left: 1px solid var(--sheet-line) !important;
+    border-radius: 0 0 0 var(--sheet-radius) !important;
+    box-shadow: none !important;
+  }
+  /* Sidebar on the right: mirror it */
+  &[zen-right-side="true"] {
+    #zen-appcontent-navbar-wrapper {
+      border-left: none !important;
+      border-right: 1px solid var(--sheet-line) !important;
+      border-radius: 0 var(--sheet-radius) 0 0 !important;
+    }
+    #tabbrowser-tabpanels:not([zen-split-view="true"]) .browserSidebarContainer {
+      border-left: none !important;
+      border-right: 1px solid var(--sheet-line) !important;
+      border-radius: 0 0 var(--sheet-radius) 0 !important;
+    }
+  }
+}
+
+/* Sidebar: one quiet solid colour. Change --side to make it yours. */
+:root {
+  --side: light-dark(#f1f3f5, #23282b);
+  --popup: light-dark(#fdfdfd, #2a2e31); /* command bar, find bar, notices */
+}
+#zen-browser-background {
+  background: var(--side) !important;
+  filter: none !important;
+  &::before, &::after, & .zen-browser-grain { display: none !important; }
+}
+.tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background {
+  background: light-dark(rgba(20, 30, 40, 0.09), rgba(255, 255, 255, 0.1)) !important;
+  box-shadow: none !important;
+}
+zen-folder {
+  --zen-folder-behind-bgcolor: light-dark(#a9b1b7, #5b646a) !important;
+  --zen-folder-front-bgcolor: light-dark(#dfe4e8, #3b4348) !important;
+  --zen-folder-stroke: light-dark(#5d666d, #b9c1c6) !important;
+}
+:root, #tabbrowser-tabpanels, #tabbrowser-tabpanels * {
+  --zen-active-split-outline-color: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.22)) !important;
+}
+
+/* Optional: soft wallpaper colours at the top and in the bottom bar, live. Off unless you
+   install extras/wallpaper-colors and set zenrc.wallpaper-colors to true. */
+@media -moz-pref("zenrc.wallpaper-colors") {
+  :root {
+    --glow: 0.29;    /* strength at the top and bottom */
+    --top: 170px;    /* how far it reaches in from the top */
+    --bottom: 165px; /* and from the bottom */
+    --middle: 0;     /* strength behind the tabs */
+  }
+  #zen-browser-background {
+    &::before {
+      content: "" !important;
+      display: block !important;
+      position: absolute !important;
+      inset: 0 !important;
+      opacity: var(--glow) !important;
+      background: url("http://127.0.0.1:28998/colors") 0 0 / 100% 100% no-repeat !important;
+      /* Eased (cosine) fades: no visible edge where the colour ends */
+      mask:
+        linear-gradient(rgb(0 0 0 / 1.000) calc(var(--top) * 0.000), rgb(0 0 0 / 0.971) calc(var(--top) * 0.083), rgb(0 0 0 / 0.889) calc(var(--top) * 0.167), rgb(0 0 0 / 0.764) calc(var(--top) * 0.250), rgb(0 0 0 / 0.613) calc(var(--top) * 0.333), rgb(0 0 0 / 0.455) calc(var(--top) * 0.417), rgb(0 0 0 / 0.308) calc(var(--top) * 0.500), rgb(0 0 0 / 0.185) calc(var(--top) * 0.583), rgb(0 0 0 / 0.095) calc(var(--top) * 0.667), rgb(0 0 0 / 0.038) calc(var(--top) * 0.750), rgb(0 0 0 / 0.010) calc(var(--top) * 0.833), rgb(0 0 0 / 0.001) calc(var(--top) * 0.917), rgb(0 0 0 / 0.000) calc(var(--top) * 1.000)),
+        linear-gradient(to top, rgb(0 0 0 / 1.000) calc(var(--bottom) * 0.000), rgb(0 0 0 / 0.975) calc(var(--bottom) * 0.083), rgb(0 0 0 / 0.901) calc(var(--bottom) * 0.167), rgb(0 0 0 / 0.789) calc(var(--bottom) * 0.250), rgb(0 0 0 / 0.650) calc(var(--bottom) * 0.333), rgb(0 0 0 / 0.499) calc(var(--bottom) * 0.417), rgb(0 0 0 / 0.354) calc(var(--bottom) * 0.500), rgb(0 0 0 / 0.226) calc(var(--bottom) * 0.583), rgb(0 0 0 / 0.125) calc(var(--bottom) * 0.667), rgb(0 0 0 / 0.056) calc(var(--bottom) * 0.750), rgb(0 0 0 / 0.017) calc(var(--bottom) * 0.833), rgb(0 0 0 / 0.002) calc(var(--bottom) * 0.917), rgb(0 0 0 / 0.000) calc(var(--bottom) * 1.000)),
+        linear-gradient(rgb(0 0 0 / calc(var(--middle) / var(--glow))) 0 0) !important;
+      mask-composite: add !important;
+    }
+  }
+}
+
+/* Optional: hide the mute icon, for people who mute sites by default */
+@media -moz-pref("zenrc.hide-mute-icon") {
+  .tabbrowser-tab[muted] :is(.tab-audio-button, .tab-icon-overlay:not([crashed])) {
+    display: none !important;
+  }
+}
+
+/* Control+Tab popup: light rounded panel, soft highlight, small icons */
+#ctrlTab-panel {
+  --panel-background-color: light-dark(rgba(248, 248, 255, 0.96), rgba(32, 32, 38, 0.96)) !important;
+  --panel-text-color: light-dark(#1d1d33, #f1f1f6) !important;
+  --panel-border-color: light-dark(rgba(20, 20, 60, 0.1), rgba(255, 255, 255, 0.14)) !important;
+  --panel-border-radius: 20px !important;
+  --panel-padding: 12px !important;
+  -moz-window-shadow: default !important;
+  font-weight: 500 !important;
+}
+#ctrlTab-previews { gap: 4px !important; }
+.ctrlTab-preview, #ctrlTab-showAll { text-shadow: none !important; }
+.ctrlTab-preview-inner {
+  margin-top: 0 !important;
+  padding: 10px 10px 8px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  transition: background-color 0.12s ease;
+}
+.ctrlTab-preview:focus > .ctrlTab-preview-inner {
+  background-color: color-mix(in srgb, var(--zen-primary-color) 16%, transparent) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--zen-primary-color) 45%, transparent) !important;
+}
+.ctrlTab-canvas {
+  border-radius: 9px !important;
+  overflow: clip !important;
+  margin-bottom: 0 !important;
+  box-shadow: 0 0 0 0.5px rgba(20, 20, 60, 0.16), 0 3px 10px rgba(20, 20, 60, 0.14) !important;
+}
+.ctrlTab-favicon-container { justify-content: center !important; }
+.ctrlTab-favicon[src] {
+  width: 30px !important;
+  height: 30px !important;
+  margin: -16px 0 4px !important;
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background-color: light-dark(#ffffff, #3a3a42) !important;
+  box-shadow: 0 1px 5px rgba(20, 20, 60, 0.22) !important;
+}
+.ctrlTab-label { font-size: 12.5px !important; margin-top: 2px !important; }
+#ctrlTab-showAll-container { display: none !important; }
+
+/* Small notices such as "Copied current URL": soft panel, readable text */
+#zen-toast-container .zen-toast {
+  --toast-text: light-dark(#1d1d33, #f1f1f6);
+  color-scheme: light;
+  color: var(--toast-text) !important;
+  background: var(--popup) !important;
+  border: 0.5px solid light-dark(rgba(20, 20, 60, 0.12), rgba(255, 255, 255, 0.16)) !important;
+  box-shadow: 0 6px 24px rgba(20, 20, 60, 0.2), 0 1px 4px rgba(20, 20, 60, 0.12) !important;
+  font-weight: 500 !important;
+  @media (prefers-color-scheme: dark) { color-scheme: dark; }
+  :is(label, .toolbarbutton-text, .toolbarbutton-icon) { color: var(--toast-text) !important; fill: var(--toast-text) !important; }
+  .description { opacity: 0.75 !important; }
+  .toolbarbutton-icon { opacity: 0.85 !important; }
+  toolbarbutton {
+    color: var(--toast-text) !important;
+    background: color-mix(in srgb, var(--zen-primary-color) 16%, transparent) !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    &::before { display: none !important; }
+    &:hover { background: color-mix(in srgb, var(--zen-primary-color) 26%, transparent) !important; }
+  }
+}
+
+/* Swipe back/forward: a floating round arrow that turns solid once letting go will navigate */
+@media not (prefers-contrast) {
+  :is(#historySwipeAnimationPreviousArrow, #historySwipeAnimationNextArrow) > .swipe-nav-icon {
+    color-scheme: light;
+    @media (prefers-color-scheme: dark) { color-scheme: dark; }
+    width: 54px !important;
+    min-width: 54px !important;
+    height: 54px !important;
+    margin: auto 14px !important;
+    overflow: visible !important;
+    border-radius: 50% !important;
+    background-color: light-dark(#ffffff, #3a3a48) !important;
+    box-shadow: 0 0 0 1px light-dark(rgba(20, 20, 60, 0.14), rgba(255, 255, 255, 0.24)), 0 6px 22px rgba(10, 10, 40, 0.3) !important;
+    transition: background-color 0.12s ease, scale 0.16s ease !important;
+    .swipe-nav-icon-circle, .swipe-nav-icon-circle-outline { display: none !important; }
+    .swipe-nav-icon-arrow {
+      fill: light-dark(#2b2b3d, #f1f1f6) !important;
+      stroke: light-dark(#2b2b3d, #f1f1f6) !important;
+      stroke-width: 0.5px !important;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateX(3.6px) scale(2);
+      transition: fill 0.12s ease, stroke 0.12s ease !important;
+    }
+    &.will-navigate {
+      background-color: color-mix(in srgb, var(--zen-primary-color), #14142b 18%) !important;
+      scale: 1.12;
+      .swipe-nav-icon-arrow { fill: #ffffff !important; stroke: #ffffff !important; }
+    }
+  }
+}
+
+/* Loading bar: centre it over the address, not over the whole window */
+:root:not([zen-single-toolbar="true"]):not([zen-compact-mode="true"]):not([inDOMFullscreen]) {
+  #urlbar-input { anchor-name: --address-text; }
+  #zen-loading-progress-bar { left: anchor(--address-text center, 50%) !important; }
+}
+
+/* Find bar: a small floating bar at the top right. Extra options show while the
+   pointer is on it, or when they are switched on. */
+.browserContainer > findbar {
+  --fb-text: light-dark(#1d1d33, #f1f1f6);
+  --fb-quiet: light-dark(#6a6a80, #a9a9ba);
+  grid-area: browserstack !important;
+  align-self: start !important;
+  justify-self: end !important;
+  z-index: 5 !important;
+  margin: 12px 14px 0 !important;
+  contain: none !important;
+  width: max-content !important;
+  max-width: calc(100% - 28px) !important;
+  min-height: 0 !important;
+  padding: 5px !important;
+  color-scheme: light dark !important;
+  color: var(--fb-text) !important;
+  background: var(--popup) !important;
+  border: 0.5px solid light-dark(rgba(20, 20, 60, 0.14), rgba(255, 255, 255, 0.18)) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 8px 26px rgba(10, 10, 40, 0.24) !important;
+  transition: opacity 0.12s ease, translate 0.12s ease, visibility 0s !important;
+
+  &[hidden] {
+    opacity: 0 !important;
+    translate: 0 -8px !important;
+    pointer-events: none !important;
+    transition: opacity 0.12s ease, translate 0.12s ease, visibility 0s 0.12s !important;
+  }
+
+  & .findbar-container {
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 30px !important;
+  }
+
+  & .findbar-textbox {
+    width: 190px !important;
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    color: var(--fb-text) !important;
+    background: transparent !important;
+    font-size: 14px !important;
+
+    &[status="notfound"] { color: light-dark(#b3202c, #ff9ba0) !important; }
+  }
+
+  & .findbar-find-previous,
+  & .findbar-find-next,
+  & .findbar-closebutton {
+    width: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    fill: var(--fb-text) !important;
+    color: var(--fb-text) !important;
+    &:not([disabled]):hover { background: light-dark(rgba(20, 20, 60, 0.08), rgba(255, 255, 255, 0.12)) !important; }
+  }
+
+  & .findbar-closebutton { order: 1 !important; }
+
+  & .findbar-label {
+    margin: 0 8px !important;
+    font-size: 12.5px !important;
+    color: var(--fb-quiet) !important;
+  }
+  & .findbar-label[hidden],
+  & .findbar-find-status:empty { display: none !important; }
+
+  /* On the left, so the arrows stay under the pointer when these appear. */
+  & checkbox {
+    order: -1 !important;
+    margin: 0 6px !important;
+    font-size: 12.5px !important;
+    &:not([checked]) { display: none !important; }
+  }
+  &:hover checkbox { display: flex !important; }
+  .split-view-panel &:hover checkbox:not([checked]) { display: none !important; }
+}
+
+/* Command bar, calmer: soft highlight, quieter addresses, even icons */
+#urlbar[open][zen-floating-urlbar="true"] {
+  --cb-text: light-dark(#2b2b3d, #ececf2);
+  --cb-quiet: light-dark(#85859a, #9a9aab);
+  .urlbar-background {
+    background-color: var(--popup) !important;
+    border: 0.5px solid light-dark(rgba(20, 20, 60, 0.1), rgba(255, 255, 255, 0.12)) !important;
+  }
+  .urlbar-input { font-weight: 400 !important; color: var(--cb-text) !important; }
+  .urlbarView-row {
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: var(--cb-text) !important;
+    &:hover:not([selected]) { background-color: light-dark(rgba(20, 20, 60, 0.04), rgba(255, 255, 255, 0.05)) !important; }
+    &[selected] {
+      background-color: light-dark(rgba(20, 30, 40, 0.08), rgba(255, 255, 255, 0.09)) !important;
+      color: var(--cb-text) !important;
+    }
+    .urlbarView-row-inner, .urlbarView-no-wrap, .urlbarView-title, .urlbarView-title strong {
+      color: var(--cb-text) !important;
+      font-weight: 400 !important;
+    }
+    .urlbarView-title strong { font-weight: 600 !important; }
+    &[selected] .urlbarView-favicon { color: var(--cb-text) !important; fill: var(--cb-text) !important; }
+    .urlbarView-userContext, .urlbarView-tabGroup { font-weight: 400 !important; }
+    .urlbarView-url, .urlbarView-title-separator, .urlbarView-action {
+      color: var(--cb-quiet) !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+    }
+    .urlbarView-favicon {
+      width: 18px !important;
+      height: 18px !important;
+      border-radius: 4px !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+/* Dark mode: light text on the dark sidebar */
+@media (prefers-color-scheme: dark) {
+  /* Not light-dark(): a light space theme gives #browser a light scheme even in
+     dark mode, which turned the divider white. */
+  :root { --sheet: #1f1f21; --sheet-line: rgba(255, 255, 255, 0.11); }
+  :root, zen-workspace, #navigator-toolbox, #zen-appcontent-navbar-wrapper {
+    --toolbox-textcolor: rgba(255, 255, 255, 0.88) !important;
+    --toolbar-color-scheme: dark !important;
+  }
+  :root, #browser, zen-workspace, #navigator-toolbox, #zen-appcontent-navbar-wrapper, #urlbar, #ctrlTab-panel, #zen-sidebar-foot-buttons { color-scheme: dark !important; }
+  #navigator-toolbox .tab-label, #navigator-toolbox .tab-group-label { color: var(--toolbox-textcolor) !important; }
+}
