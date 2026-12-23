@@ -1,8 +1,14 @@
 <p align="center"><img src="images/icon.png" width="160" alt="Three balanced stones in front of a pale circle"></p>
 <h1 align="center">zenrc</h1>
-<p align="center">A calm, sidebar-first look for <a href="https://zen-browser.app">Zen Browser</a>.<br><sub>zen + arc, minus the a. Say "zen-arc".</sub></p>
+<p align="center">A love letter to Arc, written in <a href="https://zen-browser.app">Zen Browser</a>.<br><sub>zen + arc, minus the a. Say "zen-arc".</sub></p>
 
 ![zenrc in light mode](images/light.png)
+
+## For everyone who misses Arc
+
+Arc made a browser feel like a place you wanted to be. The sidebar that kept your day in order, the command bar that was always one shortcut away, the page resting quietly in its frame: someone cared about every one of those details, and it showed.
+
+Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way to keep some of that feeling close, in a browser that is still growing. Thank you, Arc, for showing us how lovely a browser could be.
 
 ## What it changes
 
@@ -71,4 +77,4 @@ Made and tested with Zen 1.27.1b on macOS. Windows and Linux are untested. It re
 
 ## About
 
-An unofficial project, not affiliated with or endorsed by Zen Browser, The Browser Company (Arc), Mozilla or Google. The icon is original artwork. Licensed under the [MIT License](LICENSE).
+An unofficial project, not affiliated with or endorsed by Zen Browser, The Browser Company (Arc), Mozilla or Google. It is inspired by Arc and contains none of its code or artwork. The icon is original. Licensed under the [MIT License](LICENSE).
