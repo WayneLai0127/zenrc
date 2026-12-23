@@ -22,11 +22,24 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 - **Light and dark mode**, following your system
 - **Wallpaper colors** glowing softly at the top and bottom of the sidebar (optional, macOS)
 
-| Dark mode | Command bar |
-|---|---|
-| ![Dark mode](images/dark.png) | ![Command bar](images/command-bar.png) |
-| **Find bar** | **Wallpaper colors (optional)** |
-| ![Find bar](images/find-bar.png) | ![Wallpaper colors at the top and bottom](images/wallpaper-colors.png) |
+<table>
+  <tr>
+    <th width="50%">Dark mode</th>
+    <th width="50%">Command bar</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/dark.png" width="390" alt="Dark mode"></td>
+    <td width="50%"><img src="images/command-bar.png" width="390" alt="Command bar"></td>
+  </tr>
+  <tr>
+    <th width="50%">Find bar</th>
+    <th width="50%">Wallpaper colors (optional)</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/find-bar.png" width="390" alt="Find bar"></td>
+    <td width="50%"><img src="images/wallpaper-colors.png" width="390" alt="Wallpaper colors at the top and bottom"></td>
+  </tr>
+</table>
 
 ## Install
 
