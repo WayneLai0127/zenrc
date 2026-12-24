@@ -16,6 +16,5 @@ user_pref("browser.swipe.navigation-icon-start-position", -44); // swipe arrow s
 
 // Optional: remove the // at the start of a line to turn it on
 // user_pref("zenrc.hide-mute-icon", true);         // no mute icon on muted tabs
-// user_pref("zenrc.wallpaper-colors", true);       // wallpaper colors at the top and bottom, see extras/wallpaper-colors (macOS)
 // user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "reset-unload-switch"); // closing a pinned tab resets and unloads it
 // user_pref("zen.workspaces.continue-where-left-off", true);

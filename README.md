@@ -12,7 +12,7 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 
 ## What it changes
 
-- **Quiet sidebar** in one solid color, with roomier rows
+- **Quiet sidebar** with roomier rows and a soft tint of your space's color at the top
 - **Page as a sheet** with its slim address bar on top, rounded where it meets the sidebar
 - **Command bar** (new tab): centered, soft highlight, even icons, quieter addresses
 - **Find bar** that floats at the top right and shows its extra options when you point at it
@@ -20,7 +20,7 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 - **Swipe back and forward** arrow that is larger and turns solid once you have swiped far enough
 - **Small notices**, such as "Copied current URL", with readable text
 - **Light and dark mode**, following your system
-- **Wallpaper colors** glowing softly at the top and bottom of the sidebar (optional, macOS)
+- **Automatic tab cleanup**, as in Arc: old tabs close themselves and wait in a searchable list (optional)
 
 <table>
   <tr>
@@ -33,11 +33,11 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
   </tr>
   <tr>
     <th width="50%">Find bar</th>
-    <th width="50%">Wallpaper colors (optional)</th>
+    <th width="50%">A tint for each space</th>
   </tr>
   <tr>
     <td width="50%"><img src="images/find-bar.png" width="390" alt="Find bar"></td>
-    <td width="50%"><img src="images/wallpaper-colors.png" width="390" alt="Wallpaper colors at the top and bottom"></td>
+    <td width="50%"><img src="images/space-color.png" width="390" alt="The sidebar tinted by a peach-colored space"></td>
   </tr>
 </table>
 
@@ -55,26 +55,31 @@ In `chrome/userChrome.css`:
 
 | Setting | What it does |
 |---|---|
-| `--side` | Sidebar color: light mode first, dark mode second. |
-| `--popup` | Color of the command bar, find bar and notices. |
+| `--side` | Sidebar color. Set twice: once for light mode, once for dark mode. |
+| `--popup` | Color of the command bar, find bar and notices. Also set twice. |
+| `--dawn-c` | How colorful the tint at the top is. `0` turns it off. Also set twice. |
 | `--sheet-radius` | How round the page's corners are. |
 
-The colors you pick in Zen's own theme editor no longer show in the sidebar.
+The tint comes from the main color you pick for the space in Zen's theme editor. It is always kept pale, and a gray space gets a gray tint.
 
 If you mute sites by default, you can hide the mute icon on tabs: in `about:config`, create the boolean `zenrc.hide-mute-icon` and set it to `true`.
 
 Restart Zen after changing the CSS file.
 
-## Optional: wallpaper colors (macOS)
+## Optional: automatic tab cleanup
 
-A small helper reads which wallpaper you chose and sends its colors to the sidebar, so they change along with the wallpaper.
+![Tab Cleanup, with old tabs about to close and closed tabs below](images/tab-cleanup.png)
 
-1. Run `extras/wallpaper-colors/install.sh` in Terminal. It builds the helper on your Mac, which needs Apple's Command Line Tools (`xcode-select --install`).
-2. In `about:config`, create the boolean `zenrc.wallpaper-colors` and set it to `true`.
+One of the best things about Arc was that yesterday's tabs were gone in the morning. Tab Cleanup brings that to Zen. It closes unpinned tabs you have not looked at for 12 hours (or 24 hours, 7 days or 30 days) and lists them, so you can search and reopen them.
 
-The helper runs only while Zen is open. It answers only on your own Mac (`127.0.0.1:28998`), refuses requests from web pages, sends nothing online, and does not need the Screen Recording permission. If your wallpaper is a photo in Desktop, Documents or Downloads, macOS may ask to let it read that folder.
+1. Download [`tab-cleanup-1.0.0.xpi`](https://github.com/WayneLai0127/zenrc/raw/main/extras/tab-cleanup/tab-cleanup-1.0.0.xpi). Zen should offer to install it. If it saves the file instead, open `about:addons`, click the gear and choose **Install Add-on From File**.
+2. Click **Tab Cleanup** in Zen's extensions menu. It starts as a preview: it shows what it would close, and closes nothing until you switch it on.
 
-To adjust it, change `--glow`, `--top` and `--bottom` in `chrome/userChrome.css`. To remove it, run `extras/wallpaper-colors/install.sh remove`.
+It never closes pinned tabs, folders, groups, split views, tabs playing sound, or tabs where it finds text you may not have saved. It cannot recognize unsaved work on every site, so pin the tabs that matter.
+
+It asks for access to all websites because it looks for unsaved text in a page before closing it. The list stays on your computer and nothing is sent anywhere. Tabs showing local files stay open unless you allow the add-on to access local files.
+
+The file is signed by Mozilla, and its code is in `extras/tab-cleanup`. It does not update by itself.
 
 ## Optional: unread count on the Gmail tab
 
@@ -82,11 +87,11 @@ To adjust it, change `--glow`, `--top` and `--bottom` in `chrome/userChrome.css`
 
 ## Uninstall
 
-If you installed the wallpaper helper, run `extras/wallpaper-colors/install.sh remove` first. Then quit Zen and remove the files you copied. Settings from `user.js` stay in Zen until you reset them in `about:config`.
+If you installed the wallpaper helper from an earlier version, run its `install.sh remove` first. It is no longer part of zenrc, but you can still find it in the project's history. Remove Tab Cleanup in `about:addons` if you added it. Then quit Zen and remove the files you copied. Settings from `user.js` stay in Zen until you reset them in `about:config`.
 
 ## Compatibility
 
-Made and tested with Zen 1.27.1b on macOS. Windows and Linux are untested. It relies on Zen's internal layout, so a Zen update can break parts of it. It works best with the sidebar expanded.
+Made and tested with Zen 1.28b on macOS. Windows and Linux are untested. It relies on Zen's internal layout, so a Zen update can break parts of it. It works best with the sidebar expanded.
 
 ## About
 

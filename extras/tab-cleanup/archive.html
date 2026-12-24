@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tab Cleanup</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="archive.css">
+<main>
+  <h1>Tab Cleanup</h1>
+  <section id="status">
+    <label class="switch"><input type="checkbox" id="on"><span></span><b id="mode"></b></label>
+    <label>Close tabs not looked at for
+      <select id="hours"><option value="12">12 hours</option><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select>
+    </label>
+  </section>
+  <p class="note">Pinned tabs, folders, groups, split views, tabs playing sound and tabs that may have unsaved text are never closed.</p>
+  <section><header><h2 id="dueTitle"></h2><button id="now" hidden>Clean up now</button></header><ul id="due"></ul></section>
+  <section id="keptBox" hidden><h2>Old, but kept open</h2><ul id="kept"></ul></section>
+  <section><header><h2 id="archTitle"></h2><button id="clear" hidden>Clear list</button></header>
+    <input id="find" type="search" placeholder="Search closed tabs" hidden><ul id="arch"></ul></section>
+  <p id="toast" role="status" hidden></p>
+</main>
+<script src="archive.js"></script>
+</html>

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gmail unread count in tab name
 // @namespace    zenrc
-// @version      1.2
+// @version      1.4
 // @description  Titles the Gmail tab "Gmail (N)": N = unread in Primary + Forums mail newer than your last look at Forums. Reads counts from Gmail only; sends nothing elsewhere.
 // @match        https://mail.google.com/mail/u/*
 // @noframes
@@ -36,8 +36,9 @@
       const subject = original.replace(/ - \S+@\S+ - .*$/, '');
       if (subject) next += ` · ${subject}`;
     }
-    shown = next;
     if (document.title !== next) document.title = next;
+    // Read it back: the browser trims and joins spaces, and comparing with the raw text would loop.
+    shown = document.title;
   }
 
   // Like Gmail's own "new" badge: looking at the Forums tab clears its count.
@@ -84,8 +85,15 @@
   }
 
   const soon = () => { if (Date.now() - last > 5000) refresh(); };
+  // Answer title changes after a short pause: if anything else keeps rewriting the title
+  // (a second copy of this script, say), answering at once would freeze the page.
+  let waiting = 0;
   new MutationObserver(() => {
-    if (document.title !== shown) { render(); soon(); }
+    if (document.title === shown || waiting) return;
+    waiting = setTimeout(() => {
+      waiting = 0;
+      if (document.title !== shown) { render(); soon(); }
+    }, 300);
   }).observe(document.head, { childList: true, subtree: true, characterData: true });
   document.addEventListener('visibilitychange', soon);
   addEventListener('hashchange', () => setTimeout(render, 300));

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 2,
+  "name": "Tab Cleanup",
+  "version": "1.0.0",
+  "description": "Closes tabs you have not looked at for a while, as Arc did, and keeps a searchable list of them on this computer.",
+  "browser_specific_settings": {
+    "gecko": { "id": "tab-cleanup@zen.local", "strict_min_version": "140.0", "data_collection_permissions": { "required": ["none"] } }
+  },
+  "permissions": ["tabs", "sessions", "storage", "alarms", "<all_urls>"],
+  "background": { "scripts": ["background.js"] },
+  "browser_action": { "default_title": "Tab Cleanup", "default_icon": "icon.svg" },
+  "icons": { "48": "icon.svg", "96": "icon.svg" }
+}

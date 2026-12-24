@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #1f1f21); --text: light-dark(#23282b, #e6e8ea); --dim: light-dark(#667077, #9aa3a9); --line: light-dark(#e4e7ea, #34373a); --row: light-dark(#f1f3f5, #2a2d30); --on: #3f9a64; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+h1 { font-size: 26px; margin: 0 0 20px; } h2 { font-size: 15px; margin: 0; }
+section { margin-top: 30px; } header { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+#status { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.note, .empty { color: var(--dim); margin: 10px 0 0; }
+.switch { display: flex; align-items: center; gap: 10px; cursor: pointer; } .switch input { position: absolute; opacity: 0; }
+.switch span { width: 38px; height: 22px; border-radius: 11px; background: var(--dim); position: relative; transition: background .15s; }
+.switch span::after { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 16px; border-radius: 50%; background: #fff; transition: translate .15s; }
+.switch :checked + span { background: var(--on); } .switch :checked + span::after { translate: 16px; } .switch :focus-visible + span { outline: 2px solid var(--on); outline-offset: 2px; }
+button, select, #find { font: inherit; color: inherit; background: var(--row); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; } button { cursor: pointer; }
+#find { width: 100%; padding: 8px 12px; margin-top: 8px; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; }
+li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; } li:hover { background: var(--row); }
+.what { flex: 1; min-width: 0; } .what div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .what small { color: var(--dim); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#toast { position: fixed; bottom: 24px; left: 50%; translate: -50%; margin: 0; padding: 10px 16px; border-radius: 10px; background: var(--text); color: var(--bg); }
