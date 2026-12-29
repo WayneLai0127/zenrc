@@ -20,6 +20,9 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 - **Swipe back and forward** arrow that is larger and turns solid once you have swiped far enough
 - **Small notices**, such as "Copied current URL", with readable text
 - **Light and dark mode**, following your system
+- **Window in front or behind**: the sidebar fades when you switch to another app, and on macOS the window buttons are red, yellow and green while Zen is in front
+- **Private windows** are near-black, so you can tell them apart at a glance
+- **Long addresses** go back to showing their start when you leave the address bar
 - **Automatic tab cleanup**, as in Arc: old tabs close themselves and wait in a searchable list (optional)
 
 <table>
@@ -59,8 +62,11 @@ In `chrome/userChrome.css`:
 | `--popup` | Color of the command bar, find bar and notices. Also set twice. |
 | `--dawn-c` | How colorful the tint at the top is. `0` turns it off. Also set twice. |
 | `--sheet-radius` | How round the page's corners are. |
+| `--away-side`, `--away-content` | Sidebar color, and how strong its contents look, while another app is in front. |
 
 The tint comes from the main color you pick for the space in Zen's theme editor. It is always kept pale, and a gray space gets a gray tint.
+
+zenrc puts the address bar above the page every time Zen starts. To keep it in the sidebar, delete the `zen.view.use-single-toolbar` line from `user.js`, then choose the layout in Zen's settings. The page's sheet styling only applies with the address bar on top.
 
 If you mute sites by default, you can hide the mute icon on tabs: in `about:config`, create the boolean `zenrc.hide-mute-icon` and set it to `true`.
 

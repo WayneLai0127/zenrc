@@ -485,3 +485,50 @@ zen-folder {
     box-shadow: none !important;
   }
 }
+
+/* Another window is in front: the tint goes and the sidebar steps back.
+   The page keeps its full strength, for reading beside another app. */
+:root { --away-side: #f7f8f9; --away-content: 0.78; }
+#zen-browser-background { transition: background-color 0.15s ease; }
+#zen-browser-background::before { transition: opacity 0.15s ease; }
+#navigator-toolbox :is(.tabbrowser-tab .tab-content, .tab-group-label-container, .zen-current-workspace-indicator),
+#zen-sidebar-foot-buttons, #nav-bar { transition: opacity 0.15s ease; }
+:root:-moz-window-inactive {
+  #zen-browser-background { background: var(--away-side) !important; }
+  #zen-browser-background::before { opacity: 0 !important; }
+  #navigator-toolbox :is(.tabbrowser-tab .tab-content, .tab-group-label-container, .zen-current-workspace-indicator),
+  #zen-sidebar-foot-buttons, #nav-bar { opacity: var(--away-content) !important; }
+  #navigator-toolbox .tab-icon-image { filter: saturate(0.6); }
+  .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background { background: rgb(20 30 40 / 0.055) !important; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --away-side: #1c1e20; }
+  :root:-moz-window-inactive .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background { background: rgb(255 255 255 / 0.06) !important; }
+}
+
+/* Private windows: near-black in light mode and dark mode, no tint */
+:root[privatebrowsingmode="temporary"] {
+  --side: #121314 !important;
+  --popup: #242628 !important;
+  --sheet: #19191b;
+  --away-side: #17181a;
+  #zen-browser-background::before { opacity: 0 !important; }
+}
+
+/* Zen leaves long file: and about: addresses scrolled to their end after you leave the
+   address bar. Shrinking the text for one moment makes the field return to the start. */
+@keyframes address-to-start { from { letter-spacing: -1em; opacity: 0; } }
+:root:not([zen-single-toolbar="true"]) #urlbar:not([breakout-extend]) .urlbar-input:not(:focus) {
+  animation: address-to-start 0.04s step-end;
+}
+
+/* Address in the sidebar: Zen scrolls it towards the end there on purpose, on every tab
+   change. Room for the whole text means there is nothing to scroll; the box around it clips. */
+:root[zen-single-toolbar="true"] #urlbar:not([breakout-extend], [focused]) {
+  .urlbar-input-box {
+    min-width: 0 !important;
+    overflow: clip !important;
+    mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent) !important;
+  }
+  .urlbar-input { min-width: 30000px !important; mask-image: none !important; }
+}
