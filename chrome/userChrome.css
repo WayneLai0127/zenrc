@@ -458,14 +458,18 @@ zen-folder {
 #zen-sidebar-top-buttons toolbarbutton,
 #tabs-newtab-button, #zen-workspaces-button { color: rgb(27 33 39 / 0.72) !important; fill: rgb(27 33 39 / 0.72) !important; }
 
-/* Tabs */
+/* Tabs. The selected one is a small raised card. */
+:root {
+  --tab-on: #ffffff;
+  --tab-on-edge: 0 0 0 0.5px rgb(20 30 40 / 0.12), 0 1px 3px rgb(20 30 40 / 0.16);
+}
 .tabbrowser-tab:not([selected], [multiselected], [zen-essential]):hover .tab-background {
   background: rgb(20 30 40 / 0.045) !important;
   box-shadow: none !important;
 }
 .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background {
-  background: rgb(20 30 40 / 0.09) !important;
-  box-shadow: none !important;
+  background: var(--tab-on) !important;
+  box-shadow: var(--tab-on-edge) !important;
   outline: none !important;
   border: none !important;
 }
@@ -480,10 +484,7 @@ zen-folder {
   #zen-sidebar-top-buttons toolbarbutton,
   #tabs-newtab-button, #zen-workspaces-button { color: rgb(255 255 255 / 0.66) !important; fill: rgb(255 255 255 / 0.66) !important; }
   .tabbrowser-tab:not([selected], [multiselected], [zen-essential]):hover .tab-background { background: rgb(255 255 255 / 0.055) !important; }
-  .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background {
-    background: rgb(255 255 255 / 0.105) !important;
-    box-shadow: none !important;
-  }
+  :root { --tab-on: rgb(255 255 255 / 0.17); --tab-on-edge: inset 0 0 0 0.5px rgb(255 255 255 / 0.14); }
 }
 
 /* Another window is in front: the tint goes and the sidebar steps back.
@@ -499,11 +500,11 @@ zen-folder {
   #navigator-toolbox :is(.tabbrowser-tab .tab-content, .tab-group-label-container, .zen-current-workspace-indicator),
   #zen-sidebar-foot-buttons, #nav-bar { opacity: var(--away-content) !important; }
   #navigator-toolbox .tab-icon-image { filter: saturate(0.6); }
-  .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background { background: rgb(20 30 40 / 0.055) !important; }
+  --tab-on-edge: 0 0 0 0.5px rgb(20 30 40 / 0.14);
 }
 @media (prefers-color-scheme: dark) {
   :root { --away-side: #1c1e20; }
-  :root:-moz-window-inactive .tabbrowser-tab:is([selected], [multiselected]):not([zen-essential]) .tab-background { background: rgb(255 255 255 / 0.06) !important; }
+  :root:-moz-window-inactive { --tab-on: rgb(255 255 255 / 0.1); --tab-on-edge: none; }
 }
 
 /* Private windows: near-black in light mode and dark mode, no tint */

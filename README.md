@@ -12,7 +12,7 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 
 ## What it changes
 
-- **Quiet sidebar** with roomier rows and a soft tint of your space's color at the top
+- **Quiet sidebar** with roomier rows, a soft tint of your space's color at the top, and the selected tab as a small raised card
 - **Page as a sheet** with its slim address bar on top, rounded where it meets the sidebar
 - **Command bar** (new tab): centered, soft highlight, even icons, quieter addresses
 - **Find bar** that floats at the top right and shows its extra options when you point at it
@@ -62,6 +62,7 @@ In `chrome/userChrome.css`:
 | `--popup` | Color of the command bar, find bar and notices. Also set twice. |
 | `--dawn-c` | How colorful the tint at the top is. `0` turns it off. Also set twice. |
 | `--sheet-radius` | How round the page's corners are. |
+| `--tab-on`, `--tab-on-edge` | Color of the selected tab, and its outline and shadow. Also set for dark mode and for when another app is in front. |
 | `--away-side`, `--away-content` | Sidebar color, and how strong its contents look, while another app is in front. |
 
 The tint comes from the main color you pick for the space in Zen's theme editor. It is always kept pale, and a gray space gets a gray tint.
