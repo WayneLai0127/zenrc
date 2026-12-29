@@ -15,6 +15,11 @@ user_pref("browser.ctrlTab.sortByRecentlyUsed", true); // Control+Tab popup with
 user_pref("browser.swipe.navigation-icon-start-position", -44); // swipe arrow slides in from the edge
 user_pref("zen.widget.mac.mono-window-controls", false); // macOS: red, yellow and green window buttons
 
+// Find in page (Cmd+F or Ctrl+F)
+user_pref("accessibility.typeaheadfind.prefillwithselection", true); // starts with the text you highlighted on the page
+user_pref("findbar.highlightAll", true);             // highlights every match, and marks them on the scrollbar
+user_pref("layout.testing.overlay-scrollbars.always-visible", true); // keeps the scrollbar, and so those marks, visible
+
 // Optional: remove the // at the start of a line to turn it on
 // user_pref("zenrc.hide-mute-icon", true);         // no mute icon on muted tabs
 // user_pref("zen.pinned-tab-manager.close-shortcut-behavior", "reset-unload-switch"); // closing a pinned tab resets and unloads it

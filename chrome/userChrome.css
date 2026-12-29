@@ -533,3 +533,130 @@ zen-folder {
   }
   .urlbar-input { min-width: 30000px !important; mask-image: none !important; }
 }
+
+/* Peek (Glance): the page behind stays visible and dimmed, and the buttons match the popups */
+.browserSidebarContainer.zen-glance-background { opacity: 1 !important; }
+#tabbrowser-tabpanels .browserSidebarContainer.zen-glance-overlay {
+  background: var(--peek-dim) !important;
+  animation: peek-dim-in 0.25s ease;
+  transition: background-color 0.25s ease;
+  &[fade-out="true"] { background: transparent !important; }
+}
+:root { --peek-dim: rgb(20 26 32 / 0.24); --peek-button: #ffffff; --peek-button-hover: #eceff1; --peek-icon: #2b3238; }
+@media (prefers-color-scheme: dark) {
+  :root { --peek-dim: rgb(0 0 0 / 0.5); --peek-button: #34383b; --peek-button-hover: #43484c; --peek-icon: #eef1f3; }
+}
+@keyframes peek-dim-in { from { background-color: transparent; } }
+.zen-glance-sidebar-container toolbarbutton {
+  background-color: var(--peek-button) !important;
+  color: var(--peek-icon) !important;
+  fill: var(--peek-icon) !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 3px 10px rgb(0 0 0 / 0.16) !important;
+  &:hover { background-color: var(--peek-button-hover) !important; }
+}
+/* First Esc: the X opens into "Confirm" and drains for the 3 seconds Zen waits for a second Esc */
+@keyframes peek-drain { from { background-size: 100% 100%; } to { background-size: 0% 100%; } }
+.zen-glance-sidebar-container .zen-glance-sidebar-close[waitconfirmation] {
+  background-color: #8f2431 !important;
+  background-image: linear-gradient(#d8394c, #d8394c) !important;
+  background-repeat: no-repeat !important;
+  background-size: 0% 100%;
+  color: #fff !important;
+  fill: #fff !important;
+  animation: peek-drain 3s linear;
+}
+
+/* Half-closed split pane, as on Samsung's foldables. Drag the divider of a two-pane split to its
+   stop (10%): that pane keeps its page at full width, turns grey and shows only a strip. Click it
+   and it opens while the other pane half-closes. The pane at 10% is "the small one" below;
+   --fold says how far it is open, 0 to 1. */
+@property --fold-armed { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --fold { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --shut { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* Remembers whether the small pane was just dragged shut (0) or chosen since (1): the very long
+   delay makes the last value stick while that pane is the active one. */
+:root { transition: none !important; }
+:root:has(#tabbrowser-tabpanels[zen-split-resizing]) { --fold-armed: 0 !important; }
+:root:has(#tabbrowser-tabpanels[zen-split-view="true"]:not([zen-split-resizing]) > .deck-selected[zen-split="true"]:is([style*="inset: 0% 90%"], [style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"], [style*="inset: 0% 0% 90%"], [style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"]):not(:active)) { transition: --fold-armed 0s 9999999s !important; }
+#zen-main-app-wrapper { transition: --fold 0.32s cubic-bezier(0.4, 0, 0.1, 1) !important; }
+@container style(--fold-armed: 1) {
+  :root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])):has(#tabbrowser-tabpanels[zen-split-view="true"] > .deck-selected[zen-split="true"]:is([style*="inset: 0% 90%"], [style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"], [style*="inset: 0% 0% 90%"], [style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"])) #zen-main-app-wrapper { --fold: 1 !important; }
+}
+/* A grip on the divider. After a swap Zen still holds the divider at its old place, so pressing
+   it there first slides the panes back; from there it drags as usual. */
+.zen-split-view-splitter::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 4px; height: 44px; border-radius: 4px;
+  background: light-dark(rgb(30 38 46 / 0.32), rgb(255 255 255 / 0.4)); transition: background-color 0.12s ease;
+}
+.zen-split-view-splitter[orient="horizontal"]::after { width: 44px; height: 4px; }
+.zen-split-view-splitter:hover::after { background: light-dark(rgb(30 38 46 / 0.62), rgb(255 255 255 / 0.75)); }
+
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])) #tabbrowser-tabpanels[zen-split-view="true"]:has(> [zen-split="true"]:is([style*="inset: 0% 90%"], [style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"], [style*="inset: 0% 0% 90%"], [style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"])) > [zen-split="true"] {
+  --shut: var(--fold);
+  transition: none !important;
+  background: light-dark(#d9dde0, #2a2d30) !important;
+  .browserContainer { flex: none !important; filter: grayscale(calc(0.75 * var(--shut))); opacity: calc(1 - 0.3 * var(--shut)); }
+  /* Takes the click, so it opens the pane instead of pressing something on the page */
+  &::before {
+    content: ""; position: absolute; z-index: 3; inset: 0 auto 0 0; cursor: pointer;
+    width: calc(100% * var(--shut));
+  }
+  &:has(> *):hover .browserContainer { opacity: calc(1 - 0.12 * var(--shut)); }
+}
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])) #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"]:is([style*="inset: 0% 90%"], [style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"], [style*="inset: 0% 0% 90%"], [style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"]) { --shut: calc(1 - var(--fold)) !important; }
+
+/* left */
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])):has(#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"][style*="inset: 0% 90%"]) {
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+    left: calc(10% + 80% * var(--fold)) !important;
+    .browserContainer { width: calc((100% + var(--zen-split-row-gap)) * 90 / (90 - 80 * var(--shut)) - var(--zen-split-row-gap)) !important; }
+  }
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"][style*="inset: 0% 90%"] { right: calc(90% - 80% * var(--fold)) !important; left: 0 !important; }
+  .zen-split-view-splitter { left: calc(10% + 80% * var(--fold)) !important; }
+  .zen-split-view-dots[style*="right: 90%"] { right: calc(90% - 80% * var(--fold)) !important; }
+}
+
+/* right */
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])):has(#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"]:is([style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"])) {
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+    right: calc(10% + 80% * var(--fold)) !important;
+    .browserContainer { width: calc((100% + var(--zen-split-row-gap)) * 90 / (90 - 80 * var(--shut)) - var(--zen-split-row-gap)) !important; }
+  }
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"]:is([style*="inset: 0% 0% 0% 90"], [style*="inset: 0% 0% 0% 89.99999"], [style*="e-1"][style*="% 0% 90"], [style*="e-1"][style*="% 0% 89.99999"]) { left: calc(90% - 80% * var(--fold)) !important; right: 0 !important; }
+  .zen-split-view-splitter { left: calc(90% - 80% * var(--fold)) !important; }
+  .zen-split-view-dots[style*="right: 10"] { right: calc(10% + 80% * var(--fold)) !important; }
+}
+
+/* top */
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])):has(#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"][style*="inset: 0% 0% 90%"]) {
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+    top: calc(10% + 80% * var(--fold)) !important;
+    .browserContainer { height: calc((100% + var(--zen-split-column-gap)) * 90 / (90 - 80 * var(--shut)) - var(--zen-split-column-gap)) !important; width: 100% !important; }
+  }
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"][style*="inset: 0% 0% 90%"] { bottom: calc(90% - 80% * var(--fold)) !important; top: 0 !important; }
+  .zen-split-view-splitter { top: calc(10% + 80% * var(--fold)) !important; }
+  .zen-split-view-dots[style*="calc(10%"] { top: calc(10% + 80% * var(--fold) + 2 * var(--zen-split-column-gap)) !important; }
+}
+
+/* bottom */
+:root:not([inDOMFullscreen], :has(#tabbrowser-tabpanels > [zen-split="true"] ~ [zen-split="true"] ~ [zen-split="true"])):has(#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"]:is([style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"])) {
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+    bottom: calc(10% + 80% * var(--fold)) !important;
+    .browserContainer { height: calc((100% + var(--zen-split-column-gap)) * 90 / (90 - 80 * var(--shut)) - var(--zen-split-column-gap)) !important; width: 100% !important; }
+  }
+  #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"]:is([style*="inset: 90%"], [style*="inset: 90.00000"], [style*="inset: 89.99999"]) { top: calc(90% - 80% * var(--fold)) !important; bottom: 0 !important; }
+  .zen-split-view-splitter { top: calc(90% - 80% * var(--fold)) !important; }
+  .zen-split-view-dots:is([style*="calc(90"], [style*="calc(89.99999"]) { top: calc(90% - 80% * var(--fold) + 2 * var(--zen-split-column-gap)) !important; }
+}
+
+/* Scrollbars stay visible so find-in-page can mark matches on them; the sidebar's shows on hover only */
+scrollbox[part="scrollbox"]:not(:hover) { scrollbar-width: none !important; }
+
+/* Download circle: the finished part stands out, the rest is a faint ring (Zen draws them the other way round) */
+.zen-library-download-badge[downloading] {
+  background-color: light-dark(#ffffff, #14181d) !important;
+  color: light-dark(#1b2127, #ffffff) !important;
+}
+.zen-library-download-progress { --thickness: 4px !important; }
+.zen-library-download-progress-track { stroke: light-dark(rgb(27 33 39 / 0.16), rgb(255 255 255 / 0.2)) !important; }
+.zen-library-download-progress-arc { stroke: light-dark(#0064e0, #6cb8ff) !important; }

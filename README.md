@@ -15,7 +15,7 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 - **Quiet sidebar** with roomier rows, a soft tint of your space's color at the top, and the selected tab as a small raised card
 - **Page as a sheet** with its slim address bar on top, rounded where it meets the sidebar
 - **Command bar** (new tab): centered, soft highlight, even icons, quieter addresses
-- **Find bar** that floats at the top right and shows its extra options when you point at it
+- **Find bar** that floats at the top right, starts with the text you highlighted, and marks every match on the scrollbar
 - **Control+Tab popup** with rounded previews and small icons
 - **Swipe back and forward** arrow that is larger and turns solid once you have swiped far enough
 - **Small notices**, such as "Copied current URL", with readable text
@@ -23,6 +23,9 @@ Arc said goodbye in December 2026. zenrc is a small thank-you to it, and a way t
 - **Window in front or behind**: the sidebar fades when you switch to another app, and on macOS the window buttons are red, yellow and green while Zen is in front
 - **Private windows** are near-black, so you can tell them apart at a glance
 - **Long addresses** go back to showing their start when you leave the address bar
+- **Peek** (Zen's Glance) keeps the page behind it visible and dimmed, and its close button counts down when Zen asks you to confirm
+- **Half-closed split**: drag the divider of a two-page split all the way to one side and that page fades to a strip. Click the strip to swap the two.
+- **Download circle** with progress you can read at a glance
 - **Automatic tab cleanup**, as in Arc: old tabs close themselves and wait in a searchable list (optional)
 
 <table>
@@ -69,6 +72,8 @@ The tint comes from the main color you pick for the space in Zen's theme editor.
 
 zenrc puts the address bar above the page every time Zen starts. To keep it in the sidebar, delete the `zen.view.use-single-toolbar` line from `user.js`, then choose the layout in Zen's settings. The page's sheet styling only applies with the address bar on top.
 
+Marks for find matches need a visible scrollbar, so page scrollbars stay visible all the time. To let them hide again, delete the `layout.testing.overlay-scrollbars.always-visible` line from `user.js` and reset that setting in `about:config`.
+
 If you mute sites by default, you can hide the mute icon on tabs: in `about:config`, create the boolean `zenrc.hide-mute-icon` and set it to `true`.
 
 Restart Zen after changing the CSS file.
@@ -92,9 +97,13 @@ The file is signed by Mozilla, and its code is in `extras/tab-cleanup`. It does 
 
 `extras/gmail-unread-count.user.js` names the Gmail tab "Gmail (3)". It counts unread mail in Primary, plus Forums mail that arrived since you last looked at Forums. Install it with a userscript manager such as Violentmonkey. It reads the counts from Gmail in your own browser and sends nothing anywhere else. The Forums part recognizes Gmail in English and Chinese only.
 
+## Optional: always press Esc twice to close a peek
+
+Zen asks for a second Esc only when something on the peeked page has focus, so sometimes one Esc closes it. `extras/peek-esc.user.js` makes it ask every time. Install it with a userscript manager such as Violentmonkey. It runs on every website because any page can be peeked, and it reads and sends nothing.
+
 ## Uninstall
 
-If you installed the wallpaper helper from an earlier version, run its `install.sh remove` first. It is no longer part of zenrc, but you can still find it in the project's history. Remove Tab Cleanup in `about:addons` if you added it. Then quit Zen and remove the files you copied. Settings from `user.js` stay in Zen until you reset them in `about:config`.
+If you installed the wallpaper helper from an earlier version, run its `install.sh remove` first. It is no longer part of zenrc, but you can still find it in the project's history. Remove Tab Cleanup in `about:addons` if you added it. Remove any userscripts you added from your userscript manager. Then quit Zen and remove the files you copied. Settings from `user.js` stay in Zen until you reset them in `about:config`.
 
 ## Compatibility
 
